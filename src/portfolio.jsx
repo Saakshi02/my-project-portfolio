@@ -85,7 +85,7 @@ const Portfolio = () => {
 
   const handleDownloadResume = () => {
     const link = document.createElement("a");
-    link.href = "/Sakshi-Resume-4.5YOE.pdf";
+    link.href = "/SakshiResume.pdf";
     link.download = "Sakshi_Senior_Frontend_Developer_Resume.pdf";
     document.body.appendChild(link);
     link.click();
@@ -97,10 +97,10 @@ const Portfolio = () => {
     { name: "Next.js", level: 90, color: "#000000" },
     { name: "React Native", level: 88, color: "#61DAFB" },
     { name: "TypeScript", level: 92, color: "#3178C6" },
-    { name: "Node.js", level: 85, color: "#339933" },
-    { name: "MongoDB", level: 80, color: "#47A248" },
-    { name: "GraphQL", level: 82, color: "#E10098" },
-    { name: "AWS", level: 78, color: "#FF9900" },
+    // { name: "Node.js", level: 50, color: "#339933" },
+    // { name: "MongoDB", level: 50, color: "#47A248" },
+    // { name: "GraphQL", level: 82, color: "#E10098" },
+    // { name: "AWS", level: 78, color: "#FF9900" },
   ];
 
   const experience = [
@@ -154,7 +154,7 @@ const Portfolio = () => {
   const stats = [
     {
       label: "Years Experience",
-      value: "4.5+",
+      value: "4.9+",
       icon: <Coffee className="w-8 h-8" />,
     },
     {
@@ -234,11 +234,11 @@ const Portfolio = () => {
       {/* Navigation */}
       <nav className="fixed top-0 w-full bg-black/80 backdrop-blur-xl z-40 border-b border-white/5">
         <div className="max-w-7xl mx-auto px-6 py-4 flex justify-between items-center">
-          <div className="text-2xl font-bold relative group">
-            <span className="relative z-10 bg-gradient-to-r from-cyan-400 via-blue-500 to-purple-600 bg-clip-text text-transparent animate-gradient-x">
-              &lt;Sakshi/&gt;
-            </span>
-          </div>
+         <a href="#about" className="text-2xl font-bold relative group cursor-pointer">
+  <span className="relative z-10 bg-gradient-to-r from-cyan-400 via-blue-500 to-purple-600 bg-clip-text text-transparent animate-gradient-x">
+    &lt;Sakshi/&gt;
+  </span>
+</a>
 
           <div className="hidden md:flex items-center gap-8">
             {["About", "Skills", "Experience", "Projects", "Contact"].map(
@@ -367,6 +367,12 @@ const Portfolio = () => {
               >
                 <a
                   href="#contact"
+                  onClick={(e) => {
+                    e.preventDefault();
+                    document
+                      .getElementById("contact")
+                      ?.scrollIntoView({ behavior: "smooth" });
+                  }}
                   className="group relative px-8 py-4 bg-gradient-to-r from-cyan-500 to-blue-500 rounded-lg font-medium overflow-hidden"
                 >
                   <span className="relative z-10 flex items-center gap-2">
@@ -396,10 +402,10 @@ const Portfolio = () => {
                   },
                   {
                     icon: Linkedin,
-                    href: "https://www.linkedin.com/in/sakshi-sikka-062a50170/",
+                    href: "https://www.linkedin.com/in/sikkasakshi2/",
                     color: "blue",
                   },
-                  { icon: Github, href: "#", color: "purple" },
+                  // { icon: Github, href: "#", color: "purple" },
                   { icon: Phone, href: "tel:9205578316", color: "green" },
                 ].map((social, idx) => (
                   <a
@@ -436,20 +442,20 @@ const Portfolio = () => {
                 <div className="absolute -inset-2 bg-gradient-to-r from-cyan-400 via-blue-500 to-purple-600 rounded-full blur-2xl opacity-50 group-hover:opacity-75 transition-opacity duration-500 animate-pulse-glow"></div>
 
                 {/* Main image container */}
+
                 <div className="relative w-80 h-80 rounded-full overflow-hidden border-4 border-black shadow-2xl group-hover:scale-105 transition-transform duration-500">
-                  <div className="w-full h-full bg-gradient-to-br from-cyan-500 via-blue-500 to-purple-600 flex items-center justify-center relative overflow-hidden">
-                    <div className="absolute inset-0 bg-[url('data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMjAwIiBoZWlnaHQ9IjIwMCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48ZGVmcz48cGF0dGVybiBpZD0iZ3JpZCIgd2lkdGg9IjQwIiBoZWlnaHQ9IjQwIiBwYXR0ZXJuVW5pdHM9InVzZXJTcGFjZU9uVXNlIj48cGF0aCBkPSJNIDQwIDAgTCAwIDAgMCA0MCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSJyZ2JhKDI1NSwyNTUsMjU1LDAuMSkiIHN0cm9rZS13aWR0aD0iMSIvPjwvcGF0dGVybj48L2RlZnM+PHJlY3Qgd2lkdGg9IjEwMCUiIGhlaWdodD0iMTAwJSIgZmlsbD0idXJsKCNncmlkKSIvPjwvc3ZnPg==')] opacity-30"></div>
-                    <span className="relative text-9xl font-bold text-white/95 z-10">
-                      S
-                    </span>
-                  </div>
+                  <img
+                    src="/profile.jpg"
+                    alt="Sakshi Sikka"
+                    className="w-full h-full object-cover"
+                  />
                 </div>
 
                 {/* Floating badges */}
                 <div className="absolute -top-6 -right-6 px-5 py-3 bg-gradient-to-r from-cyan-500 to-blue-500 rounded-2xl shadow-xl animate-float-badge">
                   <span className="text-sm font-bold flex items-center gap-2">
                     <Star className="w-5 h-5" fill="currentColor" />
-                    4.5+ Years
+                    4.9+ Years
                   </span>
                 </div>
                 <div
@@ -576,7 +582,7 @@ const Portfolio = () => {
 
           <div className="relative">
             {/* Timeline line */}
-            <div className="absolute left-0 md:left-1/2 top-0 bottom-0 w-0.5 bg-gradient-to-b from-cyan-500 via-blue-500 to-purple-500"></div>
+            <div className="absolute left-[1.4rem] md:left-6 top-0 bottom-0 w-0.5 bg-gradient-to-b from-cyan-500 via-blue-500 to-purple-500" />
 
             <div className="space-y-16">
               {experience.map((exp, idx) => (
@@ -591,15 +597,16 @@ const Portfolio = () => {
                   }`}
                   style={{ animationDelay: `${idx * 0.2}s` }}
                 >
-                  {/* Timeline dot */}
+                  {/* Timeline dot — SAME X as line */}
                   <div
-                    className={`absolute top-8 ${
-                      idx % 2 === 0 ? "md:right-0" : "md:left-0"
-                    } left-0 md:translate-x-1/2 w-6 h-6 bg-gradient-to-r from-cyan-500 to-blue-500 rounded-full border-4 border-black z-10`}
+                    className="absolute top-8 left-[1.4rem] md:left-6 -translate-x-1/2
+                     w-6 h-6 bg-gradient-to-r from-cyan-500 to-blue-500
+                     rounded-full border-4 border-black z-10"
                   >
                     <div className="absolute inset-0 rounded-full animate-ping bg-cyan-500 opacity-75"></div>
                   </div>
 
+                  {/* Card */}
                   <div className="ml-12 md:ml-0 md:mr-12 group p-8 bg-white/5 backdrop-blur-sm rounded-2xl border border-white/10 hover:border-purple-500/50 transition-all duration-500 hover:scale-105">
                     <div className="flex items-start gap-4 mb-6">
                       <div className="p-4 bg-gradient-to-r from-purple-500 to-pink-500 rounded-xl group-hover:scale-110 group-hover:rotate-12 transition-all duration-500">
@@ -618,6 +625,7 @@ const Portfolio = () => {
                         </div>
                       </div>
                     </div>
+
                     <ul className="space-y-3">
                       {exp.achievements.map((achievement, i) => (
                         <li
@@ -743,7 +751,7 @@ const Portfolio = () => {
               {
                 icon: Linkedin,
                 text: "Connect on LinkedIn",
-                href: "https://www.linkedin.com/in/sakshi-sikka-062a50170/",
+                href: "https://www.linkedin.com/in/sikkasakshi2/",
                 label: "LinkedIn",
               },
             ].map((item, idx) => (
